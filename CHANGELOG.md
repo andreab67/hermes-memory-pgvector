@@ -23,10 +23,10 @@ not).
   release: no code, public API, schema or configuration changes.
 - What this package gains from the new minimums:
   - psycopg 3.3.10 fixes a leak of server-side prepared statements when a
-    statement fails or is empty (upstream #1530). The default
-    `prepare_threshold` (5) is in effect here and no PgBouncer is involved, so
-    a failing statement could leave a prepared statement behind on the server
-    until the pooled connection was recycled (`max_lifetime` is 300 seconds).
+    statement fails or is empty (upstream #1530). With the default
+    `prepare_threshold` (5), a statement that fails after it has become
+    server-prepared could leave a prepared statement behind on the server;
+    3.3.10 closes that.
   - psycopg 3.3.10 reduces GIL contention between concurrent connections
     (upstream #1516). The agent thread and the async-writer drain thread share
     one `ConnectionPool` (up to four connections), so overlapping queries

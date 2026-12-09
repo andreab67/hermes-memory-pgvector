@@ -176,16 +176,6 @@ Two dependency-only releases, no code changes in either. This package opens a si
 
 ---
 
-### M4.7 — psycopg dependency floors (v1.0.5) — DONE
-
-A dependency-only release, no code changes. Floors raised to `psycopg[binary]>=3.3.10` and `psycopg-pool>=3.3.4`, which take the upstream fix for leaked server-side prepared statements on failed queries (#1530), less GIL contention between the agent and writer threads sharing the pool (#1516), and prompt removal of timed-out pool waiters (#1452).
-
-| Capability | Version |
-|---|---|
-| Floors raised to `psycopg[binary]>=3.3.10`, `psycopg-pool>=3.3.4` | v1.0.5 |
-
----
-
 ### M6 — Public release (v0.6.0 → v1.0) — DONE (v1.0.0)
 
 **Goal:** documentation, contract guarantees, and a CHANGELOG good enough that someone landing on this plugin from the hermes-agent docs can deploy it cleanly without reading the source.
