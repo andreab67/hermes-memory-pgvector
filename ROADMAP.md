@@ -1,6 +1,6 @@
 # pgvector — Roadmap
 
-Current version: **1.0.4**.
+Current version: **1.0.5**.
 
 A versioned plan for evolving the plugin from "Postgres storage for a single agent" to "shared memory substrate for a fleet of cooperating hermes-agent minions." The driving constraint throughout is **deliver multi-agent memory on the resources you already have** — your existing Postgres, a single embedding endpoint, no LLM costs in the memory hot path, no third-party services.
 
@@ -173,6 +173,16 @@ Two dependency-only releases, no code changes in either. This package opens a si
 |---|---|
 | Floors raised to `psycopg[binary]>=3.3.6`, `psycopg-pool>=3.3.2` | v0.5.4 |
 | Floor raised to `psycopg-pool>=3.3.3` (24h idle sync-worker fix, upstream #1419) | v0.5.5 |
+
+---
+
+### M4.7 — psycopg dependency floors (v1.0.5) — DONE
+
+A dependency-only release, no code changes. Floors raised to `psycopg[binary]>=3.3.10` and `psycopg-pool>=3.3.4`, which take the upstream fix for leaked server-side prepared statements on failed queries (#1530), less GIL contention between the agent and writer threads sharing the pool (#1516), and prompt removal of timed-out pool waiters (#1452).
+
+| Capability | Version |
+|---|---|
+| Floors raised to `psycopg[binary]>=3.3.10`, `psycopg-pool>=3.3.4` | v1.0.5 |
 
 ---
 

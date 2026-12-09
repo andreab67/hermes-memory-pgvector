@@ -12,6 +12,36 @@ not).
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-08
+
+### Changed
+
+- Raise the runtime dependency minimums to `psycopg[binary]>=3.3.10` (was
+  3.3.9) and `psycopg-pool>=3.3.4` (was 3.3.3) across package metadata, the
+  plugin manifest, the source installer and the manual installation guide. The
+  `<4` upper caps and the `[binary]` extra are unchanged. This is a maintenance
+  release: no code, public API, schema or configuration changes.
+- What this package gains from the new minimums:
+  - psycopg 3.3.10 fixes a leak of server-side prepared statements when a
+    statement fails or is empty (upstream #1530). The default
+    `prepare_threshold` (5) is in effect here and no PgBouncer is involved, so
+    a failing statement could leave a prepared statement behind on the server
+    until the pooled connection was recycled (`max_lifetime` is 300 seconds).
+  - psycopg 3.3.10 reduces GIL contention between concurrent connections
+    (upstream #1516). The agent thread and the async-writer drain thread share
+    one `ConnectionPool` (up to four connections), so overlapping queries
+    contend less.
+  - psycopg-pool 3.3.4 removes a client from the wait queue as soon as its
+    request times out or is cancelled (upstream #1452). This applies to the
+    `PoolTimeout` paths of `health()` and `estimate_count()` and to any
+    request that waits on a saturated pool.
+
+### Upgrade notes
+
+- Install `hermes-memory-pgvector==1.0.5` from PyPI and restart the services
+  that load the provider. No database schema migration or configuration change
+  is required for this patch release.
+
 ## [1.0.4] - 2026-11-12
 
 ### Changed
