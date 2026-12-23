@@ -12,6 +12,23 @@ not).
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-23
+
+### Changed
+
+- Require `psycopg[binary]>=3.3.11,<4` across package metadata, the plugin
+  manifest, the installer and the manual install instructions. The pool
+  minimum stays at `psycopg-pool>=3.3.4,<4`.
+- Psycopg 3.3.11 frees query results when cursors close, fixes prepared
+  statement invalidation on reused connections, and fixes pipeline rollback
+  and cancellation handling. See the [upstream release notes](https://github.com/psycopg/psycopg/releases/tag/3.3.11).
+
+### Upgrade notes
+
+- Upgrade to `hermes-memory-pgvector==1.0.6` in the Hermes Agent Python
+  environment and restart the processes that load the provider. No schema
+  migration or configuration change is required from 1.0.5.
+
 ## [1.0.5] - 2026-12-08
 
 ### Changed
