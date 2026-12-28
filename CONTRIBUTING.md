@@ -49,7 +49,7 @@ python -m pytest tests/ --cov --cov-report=term-missing --cov-report=xml -q
 scripts/test-env.sh down
 ```
 
-CI runs Python 3.11–3.13, PostgreSQL 16–18, package checks and pinned upstream
+CI runs Python 3.11–3.14, PostgreSQL 16–18, package checks and pinned upstream
 conformance. Live jobs reject skipped tests and enforce the combined statement
 and branch coverage floor in `pyproject.toml`. All runtime modules count. Do
 not exclude difficult code, add `pragma: no cover`, mark regressions skipped,
